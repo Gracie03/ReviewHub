@@ -2,7 +2,6 @@ import { FaHeart, FaSearch } from "react-icons/fa";
 import CustomCard from "../CustomComponents/CustomCard";
 import { useState } from "react";
 import Empty from "../assets/images/Empty.png";
-import { searchCompanies } from "../api";
 import { useNavigate } from "react-router-dom";
 import { sampleData } from "../data";
 
@@ -13,11 +12,6 @@ function Home() {
     const [search, setSearch] = useState("");
 
     const handleSearch = () => {
-        // searchCompanies(search).then((res) => {
-        //     if (res) {
-        //         console.log(res);
-        //     }
-        // });
     };
 
     const handleFavourite = (item: { name: string; rating: number; reviewCount: number }) => {
