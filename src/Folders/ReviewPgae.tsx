@@ -1,9 +1,14 @@
 import { FaStar } from "react-icons/fa";
-import { useParams } from "react-router-dom";
-import { sampleData } from "../data"; // make sure this path is correct
+import { useNavigate, useParams } from "react-router-dom";
+import { sampleData } from "../data";
+import Empty from "../assets/images/Empty.png";
+
+
+
 
 function ReviewPage() {
     const { id } = useParams();
+    const navigate = useNavigate();
 
     const getCompanyData = (companyId: string | undefined) => {
         if (!companyId) return null;
@@ -14,8 +19,27 @@ function ReviewPage() {
 
     if (!company) {
         return (
-            <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-10 py-6 text-center">
-                <p className="text-red-500 font-semibold text-lg">Company not found!</p>
+            <div className="h-screen w-full flex justify-center items-center mt-14">
+                <div className="flex flex-col justify-center items-center">
+                    <div className="w-[250px] sm:w-[400px] h-[250px] sm:h-[400px] overflow-hidden">
+                        <img
+                            src={Empty}
+                            alt="empty"
+                            className="w-full h-full object-cover"
+                        />
+                    </div>
+                    <p className="italic text-red-500 text-center font-bold mt-4 px-4">
+                        {id} Not found...
+                    </p>
+                    <div className="mt-3">
+                        <button
+                            className='w-[150px] h-[45px] bg-blue-800 text-[14px] text-white rounded-md cursor-pointer'
+                            onClick={() => navigate('/')}
+                        >
+                            Back home
+                        </button>
+                    </div>
+                </div>
             </div>
         );
     }

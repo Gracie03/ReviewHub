@@ -13,11 +13,11 @@ function Home() {
     const [search, setSearch] = useState("");
 
     const handleSearch = () => {
-        searchCompanies(search).then((res) => {
-            if (res) {
-                console.log(res);
-            }
-        });
+        // searchCompanies(search).then((res) => {
+        //     if (res) {
+        //         console.log(res);
+        //     }
+        // });
     };
 
     const handleFavourite = (item: { name: string; rating: number; reviewCount: number }) => {
@@ -82,6 +82,7 @@ function Home() {
                         <button
                             className="w-[50px] sm:w-[60px] h-[50px] cursor-pointer bg-blue-800 rounded-lg flex items-center justify-center hover:bg-white transition group"
                             onClick={handleSearch}
+                            disabled
                         >
                             <FaSearch
                                 size={20}

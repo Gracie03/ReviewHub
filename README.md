@@ -34,3 +34,6 @@ This project was bootstrapped with **React + TypeScript** using [Vite].
 
 - Focused on a blue color palette for a cohesive look.
 - Prioritized a simple, responsive UI due to time constraints.
+- Could not fully explore color customization due to limited time.
+- The search button is disabled because the API is not returning data.
+- I inted to toggle the favourite color but time wsnt on my side.

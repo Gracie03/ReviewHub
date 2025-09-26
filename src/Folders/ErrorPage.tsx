@@ -1,6 +1,10 @@
+import { useNavigate } from 'react-router-dom';
 import Empty from '../assets/images/Notfound.png'
 
 function ErrorPage() {
+
+    const navigate = useNavigate();
+
     return (
         <>
             <div className="h-screen w-full flex justify-center items-center  ">
@@ -14,7 +18,10 @@ function ErrorPage() {
                     </div>
                     <p className="italic text-gray-700">Oops, page not found...</p>
                     <div className="mt-3">
-                        <button className='w-[150px] h-[45px] bg-blue-800 text-[14px] text-white rounded-md cursor-pointer'>Back home </button>
+                        <button
+                            className='w-[150px] h-[45px] bg-blue-800 text-[14px] text-white rounded-md cursor-pointer'
+                            onClick={() => navigate('/')}
+                        >Back home </button>
                     </div>
                 </div>
             </div></>
