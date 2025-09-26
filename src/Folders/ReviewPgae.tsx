@@ -18,10 +18,6 @@ function ReviewPage() {
         consumer_name: string;
     }
 
-    interface ApiResponse {
-        reviews: Review[];
-    }
-
     const [isFetching, setIsFetching] = useState<boolean>(false);
     const [reviews, setReviews] = useState<Review[]>([]);
     const [companyName, setCompanyName] = useState<string>("");
