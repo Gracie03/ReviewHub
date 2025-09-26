@@ -3,30 +3,52 @@ import CustomCard from "../CustomComponents/CustomCard";
 import { useState } from "react";
 import Empty from "../assets/images/Empty.png";
 import { useNavigate } from "react-router-dom";
-import { sampleData } from "../data";
+import { searchCompanies } from "../api";
+import CustomLoader from "../CustomComponents/CustomLoader";
 
 function Home() {
+
+    interface Company {
+        name: string;
+        rating: number;
+        review_count: number;
+        domain: string;
+    }
 
     const navigate = useNavigate();
 
     const [search, setSearch] = useState("");
+    const [isFetching, setIsFetching] = useState<boolean>(false);
+    const [data, setdata] = useState<Company[]>([]);
 
-    const handleSearch = () => {
+    const handleSearch = async () => {
+        setIsFetching(true);
+        const res = await searchCompanies(search);
+        if (res?.status == 'OK') {
+            setdata(res?.data?.companies);
+            setIsFetching(false);
+            setSearch('')
+        } else {
+            setIsFetching(false);
+            return;
+        }
     };
 
-    const handleFavourite = (item: { name: string; rating: number; reviewCount: number }) => {
-        const favourites = JSON.parse(localStorage.getItem("favourites") || "[]");
+    const handleFavourite = (item: Company) => {
+        const favourites: Company[] = JSON.parse(
+            localStorage.getItem("favourites") || "[]"
+        );
 
-        const exists = favourites.some((fav: any) => fav.name === item.name);
+        const exists = favourites.some((fav: Company) => fav.domain === item.domain);
 
-        let updatedFavourites;
+        let updatedFavourites: Company[];
 
         if (exists) {
-            updatedFavourites = favourites.filter((fav: any) => fav.name !== item.name);
-            console.log("removed..");
+            updatedFavourites = favourites.filter(
+                (fav: Company) => fav.domain !== item.domain
+            );
         } else {
             updatedFavourites = [...favourites, item];
-            console.log("added..");
         }
 
         localStorage.setItem("favourites", JSON.stringify(updatedFavourites));
@@ -36,6 +58,13 @@ function Home() {
     const handleView = (name: string | number) => {
         navigate(`/review/${name}`)
     };
+
+
+    if (isFetching) {
+        return (
+            <CustomLoader />
+        )
+    }
 
 
     return (
@@ -76,7 +105,7 @@ function Home() {
                         <button
                             className="w-[50px] sm:w-[60px] h-[50px] cursor-pointer bg-blue-800 rounded-lg flex items-center justify-center hover:bg-white transition group"
                             onClick={handleSearch}
-                            disabled
+                        // disabled
                         >
                             <FaSearch
                                 size={20}
@@ -86,17 +115,17 @@ function Home() {
                     </div>
                 </div>
             </div>
-            {sampleData.length > 0 ? (
+            {data?.length > 0 ? (
                 <div className="mt-10 w-full px-4 sm:px-10">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 place-items-center gap-6 sm:gap-10">
-                        {sampleData.map(({ name, rating, reviewCount }, index) => (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 place-items-center gap-6 sm:gap-10 mb-10">
+                        {data.map(({ name, rating, review_count, domain }, index) => (
                             <CustomCard
                                 key={index}
                                 name={name}
                                 rating={rating}
-                                reviewCount={reviewCount}
-                                onToggleFavorite={() => handleFavourite({ name, rating, reviewCount })}
-                                onViewReviews={() => handleView(name)}
+                                reviewCount={review_count}
+                                onToggleFavorite={() => handleFavourite({ name, rating, review_count,domain })}
+                                onViewReviews={() => handleView(domain)}
                             />
                         ))}
                     </div>

@@ -24,7 +24,8 @@ function ErrorPage() {
                         >Back home </button>
                     </div>
                 </div>
-            </div></>
+            </div>
+        </>
     )
 }
 
